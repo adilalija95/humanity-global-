@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2b">
+<title>HUMANITY — One person. One contribution.</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101b2b;
+ color:#f4f6fa;
+}
+header{
+ padding:25px 20px;
+ text-align:center;
+}
+.logo{
+ font-size:32px;
+ font-weight:bold;
+ letter-spacing:5px;
+}
+.tagline{
+ color:#aebdce;
+ margin-top:10px;
+}
+main{
+ max-width:650px;
+ margin:auto;
+ padding:20px;
+}
+.intro{
+ text-align:center;
+ padding:35px 10px;
+}
+.intro h1{font-size:30px}
+.intro p{color:#aebdce;line-height:1.6}
+.actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.card{
+ background:#1b2b40;
+ border:1px solid #30445e;
+ border-radius:14px;
+ padding:24px 12px;
+ text-align:center;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+}
+.card:active{background:#30445e}
+.card span{
+ display:block;
+ font-size:30px;
+ margin-bottom:12px;
+}
+.panel{
+ margin-top:25px;
+ background:#1b2b40;
+ padding:20px;
+ border-radius:14px;
+}
+select,textarea,input,button{
+ width:100%;
+ padding:13px;
+ margin-top:12px;
+ border-radius:8px;
+ border:1px solid #40536b;
+ font-size:15px;
+}
+textarea,input,select{
+ background:#101b2b;
+ color:white;
+}
+button{
+ background:#d8b979;
+ color:#101b2b;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ color:#8798ac;
+ padding:35px 15px;
+ font-size:13px;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">HUMANITY</div>
+ <div class="tagline">One person. One contribution. A better world.</div>
+</header>
+
+<main>
+ <section class="intro">
+  <h1>We are better together.</h1>
+  <p>
+   Everyone has something to offer.
+   Everyone deserves help.
+   Every idea can make a difference.
+  </p>
+ </section>
+
+ <section class="actions">
+  <button class="card" onclick="openForm('offer')">
+   <span>🤝</span>I CAN OFFER
+  </button>
+  <button class="card" onclick="openForm('need')">
+   <span>❤️</span>I NEED HELP
+  </button>
+  <button class="card" onclick="openForm('idea')">
+   <span>💡</span>I HAVE AN IDEA
+  </button>
+  <button class="card" onclick="openDiscover()">
+   <span>🌍</span>DISCOVER
+  </button>
+ </section>
+
+ <section id="formPanel" class="panel hidden">
+  <h2 id="formTitle">Share with humanity</h2>
+  <form onsubmit="submitPost(event)">
+   <input id="title" placeholder="Give it a title" required>
+   <textarea id="message" rows="5"
+   placeholder="Tell us more..." required></textarea>
+   <select id="identity">
+    <option value="anonymous">Participate anonymously</option>
+    <option value="personal">Use my personal identity</option>
+   </select>
+   <button type="submit">Continue</button>
+  </form>
+  <p id="feedback"></p>
+ </section>
+
+ <section id="discoverPanel" class="panel hidden">
+  <h2>Discover</h2>
+  <p>Explore what people have to offer, what they need and what they imagine.</p>
+  <p>Global connections are coming soon.</p>
+ </section>
+</main>
+
+<footer>
+ HUMANITY © 2026<br>
+ Built on dignity, trust and human connection.
+</footer>
+
+<script>
+let currentType="";
+
+function openForm(type){
+ currentType=type;
+ document.getElementById("formPanel").classList.remove("hidden");
+ document.getElementById("discoverPanel").classList.add("hidden");
+ const titles={
+  offer:"What can you offer?",
+  need:"What help do you need?",
+  idea:"Share your idea"
+ };
+ document.getElementById("formTitle").textContent=titles[type];
+ document.getElementById("feedback").textContent="";
+ document.getElementById("formPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function openDiscover(){
+ document.getElementById("formPanel").classList.add("hidden");
+ document.getElementById("discoverPanel").classList.remove("hidden");
+ document.getElementById("discoverPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function submitPost(event){
+ event.preventDefault();
+ document.getElementById("feedback").textContent=
+ "Your contribution is ready for the next development stage. It has not been published.";
+}
+</script>
+
+</body>
+</html>
